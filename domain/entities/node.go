@@ -14,3 +14,7 @@ type Node struct {
 
 	Children []Node
 }
+
+func (n Node) IsDir() bool {
+	return n.Type == DirectoryNodeType
+}
