@@ -15,38 +15,7 @@ func TestReadFileTree(t *testing.T) {
 		t.Error(err)
 	}
 
-	want := entities.Node{
-		Path: path,
-		Type: entities.DirectoryNodeType,
-		Children: []entities.Node{
-			{
-				Path: filepath.Join(path, "bar.txt"),
-				Type: entities.BlobNodeType,
-			},
-			{
-				Path: filepath.Join(path, "empty.txt"),
-				Type: entities.BlobNodeType,
-			},
-			{
-				Path: filepath.Join(path, "foo.txt"),
-				Type: entities.BlobNodeType,
-			},
-			{
-				Path: filepath.Join(path, "test.txt"),
-				Type: entities.BlobNodeType,
-			},
-			{
-				Path: filepath.Join(path, "subdir"),
-				Type: entities.DirectoryNodeType,
-				Children: []entities.Node{
-					{
-						Path: filepath.Join(path, "subdir", "sub_test.txt"),
-						Type: entities.BlobNodeType,
-					},
-				},
-			},
-		},
-	}
+	want := fixture_tree(path)
 
 	if !compare(t, want, got) {
 		t.Errorf("wanted %v, got %v", want, got)
@@ -94,4 +63,39 @@ func searchIn(t testing.TB, target entities.Node, l []entities.Node) bool {
 	}
 
 	return false
+}
+
+func fixture_tree(path string) entities.Node {
+	return entities.Node{
+		Path: path,
+		Type: entities.DirectoryNodeType,
+		Children: []entities.Node{
+			{
+				Path: filepath.Join(path, "bar.txt"),
+				Type: entities.BlobNodeType,
+			},
+			{
+				Path: filepath.Join(path, "empty.txt"),
+				Type: entities.BlobNodeType,
+			},
+			{
+				Path: filepath.Join(path, "foo.txt"),
+				Type: entities.BlobNodeType,
+			},
+			{
+				Path: filepath.Join(path, "test.txt"),
+				Type: entities.BlobNodeType,
+			},
+			{
+				Path: filepath.Join(path, "subdir"),
+				Type: entities.DirectoryNodeType,
+				Children: []entities.Node{
+					{
+						Path: filepath.Join(path, "subdir", "sub_test.txt"),
+						Type: entities.BlobNodeType,
+					},
+				},
+			},
+		},
+	}
 }
