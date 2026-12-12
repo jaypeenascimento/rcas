@@ -15,7 +15,7 @@ func TestHashFiletree(t *testing.T) {
 		t.Errorf("should have no hash on test start but got %s\n", tree.Hash)
 	}
 
-	newHash, err := commands.HashFiletree(&tree)
+	err := commands.HashFiletree(&tree)
 	if err != nil {
 		t.Errorf("got unexpected error: %s", err.Error())
 	}
@@ -25,5 +25,5 @@ func TestHashFiletree(t *testing.T) {
 		t.Error("should have modified node's hash, but didn't changed\n")
 	}
 
-	t.Logf("Struct: %+v\n hash: %x", tree, newHash)
+	t.Logf("Struct: %+v\n", tree)
 }

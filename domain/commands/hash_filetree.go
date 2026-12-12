@@ -3,40 +3,46 @@ package commands
 import (
 	"crypto/sha256"
 	"fmt"
+	"hash"
 	"os"
 
 	"github.com/jaypeenascimento/rcas/domain/entities"
 )
 
-func HashFiletree(node *entities.Node) ([]byte, error) {
+func HashFiletree(node *entities.Node) error {
 	h := sha256.New()
 
-	if node.IsDir() {
-		for i := range node.Children {
-			chash, err := HashFiletree(&node.Children[i])
-			if err != nil {
-				return []byte{}, err
+	for n := range node.PostOrderNodes() {
+		if n.Type == entities.DirectoryNodeType {
+			// Write children hashes to hasher.
+			for _, c := range node.Children {
+				h.Write(c.Hash)
 			}
-
-			h.Write([]byte(chash))
 		}
 
-		hash := h.Sum(nil)
-		node.Hash = hash
-		return h.Sum(nil), nil
+		if n.Type == entities.BlobNodeType {
+			err := HashFileContent(n.Path, h)
+			if err != nil {
+				return err
+			}
+		}
+
+		n.Hash = h.Sum(nil)
 	}
 
-	f, err := os.Open(node.Path)
+	return nil
+}
+
+func HashFileContent(path string, h hash.Hash) error {
+	f, err := os.Open(path)
 	if err != nil {
-		return []byte{}, fmt.Errorf("error opening file %q for hashing: %w", node.Path, err)
+		return fmt.Errorf("error opening file %q for hashing: %w", path, err)
 	}
 
 	_, err = f.WriteTo(h)
 	if err != nil {
-		return []byte{}, fmt.Errorf("error writing file contents of %q on hasher: %w", node.Path, err)
+		return fmt.Errorf("error writing file contents of %q on hasher: %w", path, err)
 	}
 
-	hash := h.Sum(nil)
-	node.Hash = hash
-	return hash, nil
+	return nil
 }
