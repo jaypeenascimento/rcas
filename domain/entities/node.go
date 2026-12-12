@@ -21,28 +21,22 @@ func (n Node) IsDir() bool {
 	return n.Type == DirectoryNodeType
 }
 
-// TODO: Criar funcao que retorne iter.Seq[V] para poder iterar em todos valores da arvore
-// com um unico "for .. range"
-
 func (n Node) Nodes() iter.Seq[Node] {
 	return func(yield func(Node) bool) {
-		// Yields the node entered.
-		if !yield(n) {
-			return
-		}
+		iterate(n, yield)
+	}
+}
 
-		// End sequence if not directory.
-		// (No more to iterate on)
-		if n.Type != DirectoryNodeType {
-			return
-		}
+func iterate(n Node, yield func(Node) bool) bool {
+	if !yield(n) {
+		return false
+	}
 
-		for _, nChild := range n.Children {
-			for nn := range nChild.Nodes() {
-				if !yield(nn) {
-					return
-				}
-			}
+	for _, nChild := range n.Children {
+		if iterate(nChild, yield) {
+			return false
 		}
 	}
+
+	return true
 }

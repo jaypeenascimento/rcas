@@ -1,22 +1,29 @@
 package entities
 
 import (
-	"fmt"
 	"path/filepath"
 	"testing"
 )
 
 func TestIteration(t *testing.T) {
-	n := fixtureTree("base/")
-
-	i := 0
-	for nn := range n.Nodes() {
-		fmt.Printf("%s\n", nn.Path)
-		i++
-		if i > 5 {
-			break
+	t.Run("should iterate entire tree without panic", func(t *testing.T) {
+		n := fixtureTree("base/")
+		for nn := range n.Nodes() {
+			t.Logf("%s\n", nn.Path)
 		}
-	}
+	})
+
+	t.Run("should iterate tree partially without panic", func(t *testing.T) {
+		n := fixtureTree("base/")
+		i := 0
+		for nn := range n.Nodes() {
+			t.Logf("%s\n", nn.Path)
+			i++
+			if i > 5 {
+				break
+			}
+		}
+	})
 }
 
 func fixtureTree(path string) Node {
