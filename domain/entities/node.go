@@ -21,22 +21,18 @@ func (n Node) IsDir() bool {
 	return n.Type == DirectoryNodeType
 }
 
-func (n Node) Nodes() iter.Seq[Node] {
+func (n Node) PostOrderNodes() iter.Seq[Node] {
 	return func(yield func(Node) bool) {
 		iterate(n, yield)
 	}
 }
 
 func iterate(n Node, yield func(Node) bool) bool {
-	if !yield(n) {
-		return false
-	}
-
 	for _, nChild := range n.Children {
-		if iterate(nChild, yield) {
+		if !iterate(nChild, yield) {
 			return false
 		}
 	}
 
-	return true
+	return yield(n)
 }

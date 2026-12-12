@@ -8,7 +8,7 @@ import (
 func TestIteration(t *testing.T) {
 	t.Run("should iterate entire tree without panic", func(t *testing.T) {
 		n := fixtureTree("base/")
-		for nn := range n.Nodes() {
+		for nn := range n.PostOrderNodes() {
 			t.Logf("%s\n", nn.Path)
 		}
 	})
@@ -16,7 +16,7 @@ func TestIteration(t *testing.T) {
 	t.Run("should iterate tree partially without panic", func(t *testing.T) {
 		n := fixtureTree("base/")
 		i := 0
-		for nn := range n.Nodes() {
+		for nn := range n.PostOrderNodes() {
 			t.Logf("%s\n", nn.Path)
 			i++
 			if i > 5 {
