@@ -11,7 +11,7 @@ func TestHashFiletree(t *testing.T) {
 	path := filepath.Join("../../fixtures")
 	tree := fixtureTree(path)
 
-	if tree.Hash != "" {
+	if tree.Hash != nil {
 		t.Errorf("should have no hash on test start but got %s\n", tree.Hash)
 	}
 
@@ -21,7 +21,7 @@ func TestHashFiletree(t *testing.T) {
 	}
 
 	// Assert bem ruim, acoplado a estrutura da fixture.
-	if tree.Hash == "" || tree.Children[0].Hash == "" {
+	if tree.Hash == nil || tree.Children[0].Hash == nil {
 		t.Error("should have modified node's hash, but didn't changed\n")
 	}
 

@@ -8,13 +8,16 @@ const (
 )
 
 type Node struct {
-	Hash string
-	Type NodeType
-	Path string
+	Hash []byte   `json:"hash"`
+	Type NodeType `json:"type"`
+	Path string   `json:"path"`
 
-	Children []Node
+	Children []Node `json:"children,omitempty"`
 }
 
 func (n Node) IsDir() bool {
 	return n.Type == DirectoryNodeType
 }
+
+// TODO: Criar funcao que retorne iter.Seq[V] para poder iterar em todos valores da arvore
+// com um unico "for .. range"

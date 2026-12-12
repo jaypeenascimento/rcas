@@ -25,7 +25,7 @@ func TestReadFileTree(t *testing.T) {
 func compare(t testing.TB, a, b entities.Node) bool {
 	t.Helper()
 
-	if a.Path != b.Path || a.Type != b.Type || a.Hash != b.Hash {
+	if a.Path != b.Path || a.Type != b.Type || string(a.Hash) != string(b.Hash) {
 		t.Logf("failed comparing: %s to %s", a.Path, b.Path)
 		return false
 	}
