@@ -1,35 +1,33 @@
-# RCAS (RUDIMENTAR Content Addressable Storage)
+# RCAS (Rudimentar Content Addressable Storage)
 
-Esse projeto implementa um Content Addressable Storage Rudimentar.
-Eu ouvi por cima sobre como funciona um CAS, mas nao os estudei a fundo.
+Este projeto implementa um Content Addressable Storage rudimentar.
+Eu ouvi por cima sobre como funciona um CAS, mas não o estudei a fundo.
 
-Essa implementacao eh rudimentar e feita da maneira mais simples que eu acredito funcionar
+Esta implementação é rudimentar e foi feita da maneira mais simples que acredito funcionar,
 para que eu possa estudar e tentar replicar o conceito antes de qualquer estudo mais formal.
 
 ## Funcionalidades
-1. Hash()
-  - Calcula o Hash de cada arquivo de uma pasta recursivamente.
+1. `Hash()`
+  - Calcula o hash de cada arquivo de uma pasta recursivamente.
     - a. Para BLOBs, calcula o hash.
-    - b. Para pastas, calcula um hash da concatenacao dos arquivos da pasta (Ordenados alfabeticamente).
-  - Salva em um JSON estruturado os arquivos por tipo.
-  - a. Para arquivos:
-    - Key: Nome do arquivo
-    - Value: Hash
-  - b. Para pastas:
-    - Key: Nome da pasta
-    - Value: Objeto
-      - Hash: String (Hash concatenada dos arquivos).
-      - Itens: []Arquivo
+    - b. Para pastas, calcula um hash da concatenação dos arquivos da pasta (ordenados alfabeticamente).
+  - Salva os arquivos por tipo em um JSON estruturado:
+    - a. Para arquivos:
+      - Key: Nome do arquivo
+      - Value: Hash
+    - b. Para pastas:
+      - Key: Nome da pasta
+      - Value: Objeto
+        - Hash: String (hash concatenado dos arquivos).
+        - Itens: []Arquivo
 
-2. Compact()
-  - Recursivamente compacta os arquivos do path.
-  - Pastas nao sao compactadas, apenas arquivos puros.
-  - Arquivos compactados tem o nome do hash calculado.
-  - Sao os arquivos BLOB guardados e que serao baixados pelos clientes.
-  - (!!!) Os clientes depois tem que baixar o blob via release, mas entender como
-  posicionar os arquivos de alguma maneira.
+2. `Compact()`
+  - Compacta recursivamente os arquivos do path.
+  - Pastas não são compactadas, apenas arquivos puros.
+  - Arquivos compactados têm o nome do hash calculado.
+  - São os arquivos BLOB guardados que serão baixados pelos clientes.
+  - (!!!) Os clientes depois precisam baixar o BLOB via release, mas ainda falta entender como posicionar os arquivos de alguma maneira.
 
-3. Diff(release, []hashs)
-  - Compara os array de hashs com uma release.
-  - Retorna quais hashs faltam/sobram.
-
+3. `Diff(release, []hashs)`
+  - Compara o array de hashes com uma release.
+  - Retorna quais hashes faltam ou sobram.
