@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/jaypeenascimento/rcas/domain/entities"
 )
@@ -35,9 +36,26 @@ func ReadFiletree(path string) (entities.Node, error) {
 			node.Children = append(node.Children, cn)
 		}
 
+		node.Children = SortChildren(node.Children)
 	}
 
 	return node, nil
+}
+
+func SortChildren(c []entities.Node) []entities.Node {
+	slices.SortFunc(c, func(a, b entities.Node) int {
+		if a.Path == b.Path {
+			return 0
+		}
+
+		if a.Path > b.Path {
+			return 1
+		} else {
+			return -1
+		}
+	})
+
+	return c
 }
 
 func NodeType(fi os.FileInfo) entities.NodeType {

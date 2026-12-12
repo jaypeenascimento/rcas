@@ -9,7 +9,7 @@ import (
 
 func TestHashFiletree(t *testing.T) {
 	path := filepath.Join("../../fixtures")
-	tree := fixture_tree(path)
+	tree := fixtureTree(path)
 
 	if tree.Hash != "" {
 		t.Errorf("should have no hash on test start but got %s\n", tree.Hash)
